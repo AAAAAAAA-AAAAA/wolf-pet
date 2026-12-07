@@ -1,0 +1,26 @@
+{
+  "name": "wolf-pet",
+  "version": "1.0.0",
+  "description": "A desktop pet wolf (Minecraft tame wolf style) that floats over every app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke"
+  },
+  "keywords": [
+    "desktop-pet",
+    "electron",
+    "wolf",
+    "overlay",
+    "pixel-art"
+  ],
+  "author": "",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "electron": "^33.4.11"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

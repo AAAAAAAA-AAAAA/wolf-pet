@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wolf sprite preview</title>
+<style>
+  body { background: #2b2b2b; color: #eee; font-family: ui-monospace, Menlo, monospace; margin: 0; padding: 20px; }
+  canvas { image-rendering: pixelated; }
+  .row { margin-bottom: 24px; display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .cell { background: repeating-conic-gradient(#444 0% 25%, #333 0% 50%) 0 0/16px 16px; border: 1px solid #555; padding: 8px; }
+  .cell span { display: block; font-size: 12px; margin-bottom: 6px; color: #bbb; }
+</style>
+</head>
+<body>
+  <h2>Wolf sprite preview — is this your wolf? 🐺</h2>
+  <div class="row" id="stand"></div>
+  <div class="row" id="sit"></div>
+  <div class="row" id="misc"></div>
+  <script src="./sprites.js"></script>
+  <script>
+    const S = window.WolfSprites;
+    const SCALE = 6;
+    function make(rects, gw, gh, label, pose) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      const cap = document.createElement('span');
+      cap.textContent = label;
+      const cvs = document.createElement('canvas');
+      cvs.width = gw * SCALE; cvs.height = gh * SCALE;
+      const g = cvs.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      S.drawRects(g, rects, SCALE, 0, 0, false, gw);
+      if (pose) S.drawRects(g, S.eyeRects(pose, {}), SCALE, 0, 0, false, gw);
+      cell.appendChild(cap);
+      cell.appendChild(cvs);
+      return cell;
+    }
+    const stand = document.getElementById('stand');
+    const standCap = document.createElement('span');
+    standCap.textContent = 'Standing (walk cycle, facing right):';
+    stand.appendChild(standCap);
+    for (let f = 0; f < 4; f++) {
+      for (const t of ['up', 'mid', 'dn']) {
+        stand.appendChild(make(S.standRects(f, t), S.STAND_W, S.STAND_H, 'frame ' + f + ' tail ' + t, 'stand'));
+      }
+    }
+    const sit = document.getElementById('sit');
+    const sitCap = document.createElement('span');
+    sitCap.textContent = 'Sitting (front view):';
+    sit.appendChild(sitCap);
+    for (const t of ['up', 'dn']) {
+      sit.appendChild(make(S.sitRects(t), S.SIT_W, S.SIT_H, 'sit tail ' + t, 'sit'));
+    }
+    const misc = document.getElementById('misc');
+    misc.appendChild(make(S.effectRects('heart'), 7, 6, 'heart'));
+    misc.appendChild(make(S.effectRects('zed'), 5, 5, 'zed'));
+    misc.appendChild(make(S.boneRects(), S.BONE_W, S.BONE_H, 'bone treat'));
+    misc.appendChild(make(S.trayRects(), 17, 17, 'tray icon'));
+  </script>
+</body>
+</html>
