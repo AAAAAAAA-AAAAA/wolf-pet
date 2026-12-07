@@ -304,6 +304,11 @@ function toggleSit() {
   Sound.pop();
   persist();
 }
+function toggleSound() {
+  state.sound = !state.sound;
+  if (!state.sound) Sound.close();
+  persist();
+}
 
 canvas.addEventListener('contextmenu', (e) => {
   e.preventDefault();
@@ -720,6 +725,9 @@ setInterval(() => {
 ipc.send('state', { sound: state.sound, follow: state.follow, sit: state.sit, fullness: state.fullness });
 ipc.send('ready');
 
-// exposed for debugging
-window.__wolf = { wolf, state, scale: () => scale, bone: () => bone, feed: feedBone };
+// exposed for debugging and for the phone build's on-screen controls
+window.__wolf = {
+  wolf, state, scale: () => scale, bone: () => bone,
+  feed: feedBone, sit: toggleSit, sound: toggleSound, tips: showTips,
+};
 })();
