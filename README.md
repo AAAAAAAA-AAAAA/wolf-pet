@@ -1,6 +1,6 @@
-# 🐺 Wolf Pet
+# Minecraft wolf pet!!
 
-A pixel-art desktop wolf (styled after Minecraft's tamed wolf — light-gray blocky fur, protruding snout, thin legs, lowered tail, and the red collar) that **floats on top of every app** on your Mac.
+
 
 ## What it does
 
